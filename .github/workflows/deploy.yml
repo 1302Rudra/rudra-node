@@ -10,23 +10,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      # 1. Checkout code from GitHub
+      - name: Checkout repository
         uses: actions/checkout@v3
 
+      # 2. Setup Node.js (IMPORTANT)
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '22'
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm install
 
-      - name: Zip files
+      # 4. Create deployment package (zip)
+      - name: Zip application
         run: zip -r app.zip .
 
-      - name: Deploy to Azure
+      # 5. Deploy to Azure App Service
+      - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v2
         with:
-          app-name: rudra-node-app   # ⚠️ must match your Azure app name
+          app-name: rudra-node-app   # ⚠️ MUST match your Azure app name exactly
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: app.zip
